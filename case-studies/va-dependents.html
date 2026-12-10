@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Removing dependents using records VA already has — Gretchen Maciolek</title>
+  <meta name="description" content="Case study: redesigning how Veterans remove dependents on VA.gov. Claims sent to manual processing dropped 73%.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../index.html">Gretchen Maciolek</a>
+      <nav class="site-nav">
+        <a href="../index.html#work">Work</a>
+        <a href="https://linkedin.com/in/gmaciolek">LinkedIn</a>
+        <a href="mailto:gmaciolek@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cs-hero">
+      <h1>Removing dependents using records VA already has</h1>
+      <p class="lede">Veterans were re-typing information VA already had, and the typos sent nearly half of their claims to months of manual processing. We built a flow that starts from VA's records and asks only what a Veteran can answer.</p>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Content design lead</dd></div>
+        <div><dt>Team</dt><dd>Ad Hoc, for the Department of Veterans Affairs</dd></div>
+        <div><dt>Scale</dt><dd>About 415,000 form submissions a year</dd></div>
+        <div><dt>Worked with</dt><dd>Lead designer, engineers, VA policy experts, VA's content team</dd></div>
+      </dl>
+
+      <p class="result"><span class="big">73%</span> fewer claims sent to manual processing after launch. Automated claims take 30 to 45 minutes. Manual ones took 58 days on average.</p>
+    </section>
+
+    <section>
+      <h2>The problem</h2>
+      <p>When a Veteran doesn't remove a dependent who is no longer eligible, VA keeps paying for that dependent, and the Veteran has to pay it back later. Across VA, this creates about $250 million in overpayment debt each year.</p>
+      <p>The old removal flow made that more likely:</p>
+      <ul>
+        <li><strong>Veterans re-entered information VA already had.</strong> Typos in names, Social Security numbers, and birth dates caused 44% of claims to fail automation and fall back to manual processing.</li>
+        <li><strong>Veterans didn't always know who was on file.</strong> Someone who divorced and remarried might add a new spouse without removing the previous one.</li>
+      </ul>
+      <p>Research had already told us what Veterans wanted:</p>
+      <blockquote>"I expect VA to have my information already"<footer>Research participant, 2019</footer></blockquote>
+      <blockquote>"Re-entering information made the form too long"<footer>Research participant, 2020</footer></blockquote>
+    </section>
+
+    <section>
+      <h2>Key decision: one dependent, one question at a time</h2>
+      <p>The team explored two directions. One showed every dependent as a card on a single screen, with all removal reasons listed under each. The other gave each dependent a screen of its own.</p>
+
+      <figure class="shot" data-file="images/va-early-options.png">
+        <img src="../images/va-early-options.png" alt="Two early design options: all dependents as cards on one screen, and one dependent per screen with a summary card." onerror="this.parentElement.classList.add('missing')">
+        <figcaption>The two early directions I reviewed.</figcaption>
+      </figure>
+
+      <p>I recommended the second direction, broken into smaller steps. Showing everything at once had three problems:</p>
+      <ul>
+        <li><strong>Too much at once.</strong> Veterans would be making several consequential choices on a single crowded screen.</li>
+        <li><strong>No room for nuance.</strong> Some removal reasons need a sentence of help text to choose correctly, and the card layout had nowhere to put it.</li>
+        <li><strong>Not enough data.</strong> VA's records only gave us basic information about each dependent, so the screen couldn't narrow the options on its own.</li>
+      </ul>
+
+      <figure class="shot" data-file="images/va-progressive-steps.png">
+        <img src="../images/va-progressive-steps.png" alt="The dependent child removal flow, broken into progressive steps with short questions." onerror="this.parentElement.classList.add('missing')">
+        <figcaption>The child removal flow after the change: one question per step, with help text where the policy needs it.</figcaption>
+      </figure>
+
+      <h3>Three smaller decisions that made it work</h3>
+      <ul>
+        <li><strong>Start by showing who's on file.</strong> An orientation screen lists current dependents and explains when to add or remove someone, so Veterans catch missing changes before they start.</li>
+        <li><strong>Use the standard checkbox, not a custom component.</strong> It did the same job, took less time to build, and carried less risk.</li>
+        <li><strong>Label each person by name, relationship, and age.</strong> Families sometimes reuse names. "George Edward Foreman, Child, Age 15" and "George Edward Foreman, Child, Age 5" can't be confused.</li>
+      </ul>
+
+      <figure class="shot" data-file="images/va-orientation-selection.png">
+        <img src="../images/va-orientation-selection.png" alt="The orientation screen listing current dependents, followed by dependent selection with name, relationship, and age labels." onerror="this.parentElement.classList.add('missing')">
+        <figcaption>From the orientation screen through selecting who to remove.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Turning a legal definition into two questions</h2>
+      <p>The hardest case was a stepchild who "is no longer a member of the household." Under VA's definition, a stepchild can stay an eligible dependent without living with the Veteran. It depends on financial support, and temporary separations like college or deployment don't count. The definition confused claims processors, never mind Veterans.</p>
+
+      <p>A VA policy expert told us what processors actually do when they're unsure. They ask two things: Does the child live with the Veteran? Does the Veteran provide at least half of the child's support? A yes to either means the child is still a dependent.</p>
+      <p><strong>That meant Veterans never had to understand the definition. They only had to answer what they already know.</strong></p>
+
+      <p>I drafted three ways to ask those questions and documented the trade-offs of each:</p>
+      <ol class="options">
+        <li><strong>One question per screen (my recommendation).</strong> Matches the other dependent flows and keeps each screen easy to answer. If VA's records later include stepchild status, the first question can stay as a fallback.</li>
+        <li><strong>"Select all that apply."</strong> Fewer screens, but Veterans have to read and weigh several statements at once.</li>
+        <li><strong>Lead with "Are you still supporting them?"</strong> Simplest, but it could miss the difference between temporary and permanent separation.</li>
+      </ol>
+
+      <figure class="shot" data-file="images/va-stepchild-options.png">
+        <img src="../images/va-stepchild-options.png" alt="Figma board comparing three approaches to the stepchild removal flow." onerror="this.parentElement.classList.add('missing')">
+        <figcaption>Comparing the three approaches. Writing down the trade-offs let the lead designer, product team, and policy experts weigh in before we committed.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Asking about a death</h2>
+      <p>Most reasons for removing a dependent come from hard life events, like a death or a divorce. Our team and VA's content team worried about how to ask about a death, so we tested two versions with Veterans: one that asked about deaths separately, up front, and one that listed death as one reason among the others.</p>
+      <p>Participants preferred the second. Asking separately drew more attention to it, not less:</p>
+      <blockquote>"I think they're a little too direct . . . After your information's correct. Alright, next screen, anybody in your family died?"<footer>Research participant</footer></blockquote>
+      <p>It also reminded us that we can't rank someone else's grief. A divorce can be as painful as a death, so no reason got special treatment.</p>
+    </section>
+
+    <section>
+      <h2>Making the rules reusable</h2>
+      <p>The removal reasons follow rules. Some apply only to spouses, children, or parents, and some depend on age: "Got married" only appears for children 15 and older. I built those rules, the help text patterns, and the error messages into shared Figma components, so a change in one place updated every spec. Designers and engineers worked from the same source, and the progressive question pattern became a model for other complex flows on the team.</p>
+
+      <figure class="shot" data-file="images/va-content-components.png">
+        <img src="../images/va-content-components.png" alt="Reusable content components in Figma for removal reasons, help text, and error messages." onerror="this.parentElement.classList.add('missing')">
+        <figcaption>Shared content components for removal reasons, help text, and errors.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>How I'd approach it now</h2>
+      <p>On this project, the rules lived in Figma components and in people's heads. On my current work, I keep rules like these as data, with automated checks for plain language and style. I also use AI to trace every rule back to the regulation it comes from, with each finding marked with its source so a person can review it before it's approved. That would have made the stepchild question faster to find. It wouldn't have replaced the policy expert who told us how processors actually decide.</p>
+      <p>I've written that method up as an <a href="https://github.com/gmaciolek/form-digitization-playbook">open-source playbook for AI-assisted form discovery</a>.</p>
+    </section>
+
+    <p class="next-link"><a href="../index.html#work">← Back to all work</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="mailto:gmaciolek@gmail.com">gmaciolek@gmail.com</a> ·
+      <a href="https://linkedin.com/in/gmaciolek">LinkedIn</a> ·
+      <a href="https://github.com/gmaciolek">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
