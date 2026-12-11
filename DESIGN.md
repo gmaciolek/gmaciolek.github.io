@@ -70,7 +70,7 @@ Rules:
 - Page width: `.wrap`, max 64rem, 1.5rem side padding.
 - Spacing scale (use only these): 0.25, 0.5, 1, 1.5, 2, 3, 4, 5rem.
 - Space between major sections: 3.5–5rem. Space before an `h2` is always more than the space after it.
-- Home page work list: two columns (metadata | content) above 40rem, one column below.
+- Home page exception: use 3rem from the intro to Selected work (1.5rem at 40rem and below) so the work appears sooner. At 40rem and below, the homepage main content has 1rem side padding, the lede uses body size, and the work list switches from two columns (metadata | content) to one.
 - Case studies may use a right margin column on wide screens (above 60rem) for margin notes. On smaller screens, margin notes sit inline after the paragraph they belong to.
 
 ## Components
